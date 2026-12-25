@@ -21,8 +21,14 @@ export default function AdminOrders() {
         <div className="relative xl:col-span-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-sage-dark" /><input value={f.search} onChange={(e) => set("search", e.target.value)} placeholder="Order ID or user…" className={`${inputCls} pl-9`} /></div>
         <select value={f.status} onChange={(e) => set("status", e.target.value)} className={inputCls}><option value="">Any status</option>{["pending", "confirmed", "shipped", "delivered", "cancelled", "refunded"].map((s) => <option key={s}>{s}</option>)}</select>
         <select value={f.paymentStatus} onChange={(e) => set("paymentStatus", e.target.value)} className={inputCls}><option value="">Any payment</option>{["unpaid", "paid", "failed", "refunded"].map((s) => <option key={s}>{s}</option>)}</select>
-        <input type="date" value={f.from} onChange={(e) => set("from", e.target.value)} className={inputCls} aria-label="From date" />
-        <input type="date" value={f.to} onChange={(e) => set("to", e.target.value)} className={inputCls} aria-label="To date" />
+        <label htmlFor="orders-from-date" className="grid gap-1 text-xs font-semibold text-charcoal/70">
+          From date <span className="font-normal text-charcoal/55">(orders on or after)</span>
+          <input id="orders-from-date" type="date" value={f.from} onChange={(e) => set("from", e.target.value)} className={inputCls} />
+        </label>
+        <label htmlFor="orders-to-date" className="grid gap-1 text-xs font-semibold text-charcoal/70">
+          To date <span className="font-normal text-charcoal/55">(orders on or before)</span>
+          <input id="orders-to-date" type="date" value={f.to} onChange={(e) => set("to", e.target.value)} className={inputCls} />
+        </label>
       </div>
       {!data ? <Spinner label="Loading orders…" /> : (
         <div className="bg-white border border-sage rounded-xl overflow-x-auto card-shadow">
