@@ -78,6 +78,28 @@ main .overflow-x-auto {
 }
 main h1, main h2, main h3 { text-wrap: balance; }
 
+.dashboard-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  box-sizing: border-box;
+  border-color: #C9D8D3;
+  border-radius: 0.625rem;
+  background-color: #fff;
+  color: #172A2A;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.dashboard-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) {
+  min-height: 2.75rem;
+}
+.dashboard-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus {
+  border-color: #20B9AE;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(32,185,174,.12);
+}
+.dashboard-shell :where(input, select, textarea):disabled {
+  cursor: not-allowed;
+  background-color: #F3F6F4;
+  color: #73817E;
+}
+
 @media (max-width: 640px) {
   body { overflow-x: hidden; }
   main table { min-width: 640px; }

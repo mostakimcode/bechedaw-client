@@ -17,8 +17,8 @@ export default function AdminOrders() {
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-forest mb-6">Manage Orders</h1>
-      <div className="grid sm:grid-cols-2 xl:grid-cols-5 gap-3 mb-5">
-        <div className="relative xl:col-span-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-sage-dark" /><input value={f.search} onChange={(e) => set("search", e.target.value)} placeholder="Order ID or user…" className={`${inputCls} pl-9`} /></div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-5 items-end gap-3 mb-5">
+        <div className="relative min-w-0 xl:col-span-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-sage-dark" /><input value={f.search} onChange={(e) => set("search", e.target.value)} placeholder="Order ID or user…" className={`${inputCls} pl-9`} /></div>
         <select value={f.status} onChange={(e) => set("status", e.target.value)} className={inputCls}><option value="">Any status</option>{["pending", "confirmed", "shipped", "delivered", "cancelled", "refunded"].map((s) => <option key={s}>{s}</option>)}</select>
         <select value={f.paymentStatus} onChange={(e) => set("paymentStatus", e.target.value)} className={inputCls}><option value="">Any payment</option>{["unpaid", "paid", "failed", "refunded"].map((s) => <option key={s}>{s}</option>)}</select>
         <label htmlFor="orders-from-date" className="grid gap-1 text-xs font-semibold text-charcoal/70">
