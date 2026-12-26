@@ -6,9 +6,9 @@ in a dashboard and review sellers after delivery. Sellers get listing management
 sales analytics; admins moderate users, sellers, listings, categories, orders and reviews.
 An AI assistant (Google Gemini) searches **live approved listings only** — it never invents products.
 
-- **Live website:** _placeholder — add your production URL_
-- **Client (web) repository:** _placeholder_
-- **Server (api) repository:** _placeholder_
+- **Live website:** https://bechedaw-client-mostakim.vercel.app
+- **Client (web) repository:** https://github.com/mostakimcode/bechedaw-client
+- **Server (api) repository:** https://github.com/mostakimcode/bechedaw-server
 
 ## Roles
 
