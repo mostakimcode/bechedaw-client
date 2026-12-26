@@ -73,49 +73,6 @@ Collections (MongoDB): `users`, `categories`, `listings`, `orders`, `payments`, 
 uses its managed `accounts`, `sessions`, `jwks` collections (`usePlural: true` so its user
 model lands in `users`, matching the API).
 
-## Environment variables
-
-Never commit real values. Copy the `.example` files and fill them in locally.
-
-**`web/.env.local`** (Next.js server + public config)
-
-| Variable | Notes |
-|---|---|
-| `BETTER_AUTH_URL` | Web origin, e.g. `http://localhost:3000` (production: your domain) |
-| `BETTER_AUTH_SECRET` | Long random secret |
-| `MONGODB_URI`, `MONGODB_DB_NAME` | Used by the Better Auth MongoDB adapter; use `bechedaw` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth |
-| `NEXT_PUBLIC_APP_URL` | Public web URL fallback |
-| `NEXT_PUBLIC_SERVER_URL` | Express API base URL, e.g. `http://localhost:8000` |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Publishable key only |
-
-**`api/.env`** (backend-only secrets)
-
-| Variable | Notes |
-|---|---|
-| `PORT` | e.g. `8000` |
-| `MONGODB_URI`, `MONGODB_DB_NAME` | Same database as the web app |
-| `BETTER_AUTH_URL` / `CLIENT_URL` | Web origin — used for JWKS verification (`{BETTER_AUTH_URL}/api/auth/jwks`) and CORS |
-| `STRIPE_SECRET_KEY` | Server-side Stripe secret (test mode in dev) |
-| `IMGBB_API_KEY` | **Rename your old `NEXT_PUBLIC_IMGBB_API_KEY` to this backend-only name** |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini access; model defaults to `gemini-2.0-flash` |
-| `CHATBOT_REQUIRE_AUTH` | `true` to require login for the assistant |
-
-> Security: the Gemini key, Stripe secret and ImgBB key must never use a `NEXT_PUBLIC_` prefix.
-
-## USD pricing and historical data
-
-New listings are priced in USD and Stripe charges the stored price directly in USD. Existing listing prices are left unchanged and treated as USD, so review and manually update those prices before continuing to sell them.
-
-Historical order and payment amounts are converted from BDT at `0.008 USD per BDT` by a one-time migration. Back up the database, review the dry-run counts, then apply it from `api/`:
-
-```bash
-npm run migrate:historical-usd
-npm run migrate:historical-usd -- --apply
-```
-
-The migration records each original amount, source currency, rate and conversion time, and skips records that already have a currency marker. Run it once before deploying the USD-based application; the default command is read-only.
-
 ## Run locally
 
 ```bash
@@ -136,29 +93,7 @@ Recommended production database name: **`bechedaw`** in both env files
 (`MONGODB_DB_NAME=bechedaw`). If your existing env points at a previous project's
 database, change both to `bechedaw` for a clean marketplace.
 
-### Demo accounts (development only)
 
-`api/scripts/seed-demo.js` creates Admin/User/Seller accounts through the Better Auth API
-and sets their roles in MongoDB. It **refuses to run with `NODE_ENV=production`** and never
-runs on server startup. With both apps running:
-
-```bash
-cd api && npm run seed
-# admin@bechedaw.local / Demo1234   (role: admin)
-# user@bechedaw.local  / Demo1234   (role: user)
-# seller@bechedaw.local/ Demo1234   (role: seller, approved)
-```
-
-Override emails/password with `DEMO_ADMIN_EMAIL`, `DEMO_USER_EMAIL`, `DEMO_SELLER_EMAIL`,
-`DEMO_PASSWORD`. The script also seeds default categories. It does **not** seed fake listings —
-log in as the seller to create real ones. Change/disable these accounts before any deployment.
-
-## Third-party setup
-
-- **Google OAuth:** create an OAuth 2.0 Web client; add `{BETTER_AUTH_URL}/api/auth/callback/google` as an authorized redirect URI.
-- **Stripe:** prices are charged in USD; use Stripe test keys locally. Success/cancel URLs are built from `BETTER_AUTH_URL`.
-- **ImgBB:** copy your key into `api/.env` as `IMGBB_API_KEY` (remove any `NEXT_PUBLIC_IMGBB_API_KEY`).
-- **Gemini:** set `GEMINI_API_KEY` and `GEMINI_MODEL` in `api/.env` only.
 
 ## npm scripts
 
@@ -175,4 +110,4 @@ log in as the seller to create real ones. Change/disable these accounts before a
 - Payment amounts, seller and buyer IDs always come from MongoDB; Stripe sessions are
   re-fetched and verified server-side before any order is marked paid.
 - Private resources are ownership-checked in services; every protected route is RBAC-guarded.
-- No email notifications are sent (none configured) — notifications are in-app only.
+- No email notifications are sent (none configured) , notifications are in-app only.
