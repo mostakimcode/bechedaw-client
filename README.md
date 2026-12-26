@@ -94,7 +94,6 @@ Recommended production database name: **`bechedaw`** in both env files
 database, change both to `bechedaw` for a clean marketplace.
 
 
-
 ## npm scripts
 
 | App | Command | Purpose |
