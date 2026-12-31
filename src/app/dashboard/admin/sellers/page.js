@@ -36,9 +36,9 @@ export default function AdminSellers() {
   return (
     <div>
       <h1 className="font-display text-3xl font-semibold text-forest mb-5">Manage Sellers</h1>
-      <div className="flex gap-2 mb-6">
-        <button onClick={() => setTab("applications")} className={`rounded-full px-5 py-2 text-sm font-bold border ${tab === "applications" ? "bg-forest text-white border-forest" : "bg-white border-sage"}`}>Applications</button>
-        <button onClick={() => setTab("sellers")} className={`rounded-full px-5 py-2 text-sm font-bold border ${tab === "sellers" ? "bg-forest text-white border-forest" : "bg-white border-sage"}`}>Sellers</button>
+      <div className="bd-pill-group mb-6">
+        <button onClick={() => setTab("applications")} aria-pressed={tab === "applications"} className="bd-pill-guide px-5 py-2 text-sm font-bold">Applications</button>
+        <button onClick={() => setTab("sellers")} aria-pressed={tab === "sellers"} className="bd-pill-guide px-5 py-2 text-sm font-bold">Sellers</button>
       </div>
 
       {tab === "applications" && (

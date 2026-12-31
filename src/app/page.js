@@ -53,15 +53,15 @@ export default function Home() {
       {/* Hero */}
       <section className="bg-[#102B32] text-white overflow-hidden" data-enter>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-[1.08fr_.92fr] gap-12 items-center">
-          <motion.div {...fadeUp}>
+          <motion.div {...fadeUp} className="text-center lg:text-left">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/[.07] border border-white/15 px-3.5 py-1.5 text-xs font-bold text-[#A9DDD4]"><Sparkles size={13} className="text-ember" /> Community marketplace · Bangladesh</p>
-            <h1 className="font-display text-[clamp(2.7rem,6vw,5rem)] leading-[0.98] font-semibold mt-6 max-w-[13ch]">Give good things <span className="text-ember">another life.</span></h1>
-            <p className="mt-5 text-sage/90 text-lg leading-relaxed max-w-xl">Bechedaw connects neighbours buying and selling pre-owned phones, furniture, fashion and more — through verified sellers, moderated listings and secure payments.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <h1 className="font-display text-[clamp(2.7rem,6vw,5rem)] leading-[0.98] font-semibold mt-6 max-w-[13ch] mx-auto lg:mx-0">Give good things <span className="text-ember">another life.</span></h1>
+            <p className="mt-5 text-sage/90 text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">Bechedaw connects neighbours buying and selling pre-owned phones, furniture, fashion and more — through verified sellers, moderated listings and secure payments.</p>
+            <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
               <Link href="/browse" className="inline-flex items-center gap-2 rounded-lg bg-ember text-white font-semibold px-6 py-3 hover:bg-ember-dark transition">Explore Listings <ArrowRight size={17} /></Link>
               <Link href={sellerEntryHref} onClick={handleSellerEntry} className="inline-flex items-center gap-2 rounded-lg border border-white/40 text-white font-semibold px-6 py-3 hover:bg-white/10 transition"><Store size={17} /> Start Selling</Link>
             </div>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm">
+            <div className="mt-10 flex flex-wrap justify-center lg:justify-start gap-6 text-sm">
               {[["Verified sellers", BadgeCheck], ["Moderated listings", ShieldCheck], ["Secure Stripe payments", CreditCard]].map(([t, Icon]) => (
                 <span key={t} className="flex items-center gap-2 text-sage"><Icon size={16} className="text-ember" />{t}</span>
               ))}

@@ -2,10 +2,11 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { Search } from "lucide-react";
+import { Search, Trash2 } from "lucide-react";
 import { apiFetch, qs } from "@/lib/api";
 import { Spinner, badgeCls, inputCls } from "@/components/ui";
 import { usd, fmtDate } from "@/lib/format";
+import { ConfirmButton } from "@/components/Dashboard";
 
 export default function AdminOrders() {
   const [data, setData] = useState(null);
@@ -33,7 +34,7 @@ export default function AdminOrders() {
       {!data ? <Spinner label="Loading orders…" /> : (
         <div className="bg-white border border-sage rounded-xl overflow-x-auto card-shadow">
           <table className="w-full text-sm min-w-[820px]">
-            <thead><tr className="text-left text-xs uppercase tracking-wide text-charcoal/55 border-b border-sage">{["Order", "Date", "Item", "Buyer / Seller", "Amount", "Payment", "Status", ""].map((h) => <th key={h} className="px-4 py-3 font-bold">{h}</th>)}</tr></thead>
+            <thead><tr className="text-left text-xs uppercase tracking-wide text-charcoal/55 border-b border-sage">{["Order", "Date", "Item", "Buyer / Seller", "Amount", "Payment", "Status", "", ""].map((h) => <th key={h} className="px-4 py-3 font-bold">{h}</th>)}</tr></thead>
             <tbody>{data.orders.map((o) => (
               <tr key={o._id} className="border-b border-sage/60 last:border-0 hover:bg-ivory">
                 <td className="px-4 py-3 font-mono text-xs">#{String(o._id).slice(-8)}</td>
@@ -44,6 +45,13 @@ export default function AdminOrders() {
                 <td className="px-4 py-3"><span className={badgeCls(o.paymentStatus)}>{o.paymentStatus}</span></td>
                 <td className="px-4 py-3"><span className={badgeCls(o.status)}>{o.status}</span></td>
                 <td className="px-4 py-3"><Link href={`/dashboard/admin/orders/${o._id}`} className="font-bold text-forest hover:text-ember">Details</Link></td>
+                <td className="px-4 py-3">
+                  <ConfirmButton
+                    confirmText="Delete this order history permanently? Its payment and review records will also be removed."
+                    onConfirm={async () => { await apiFetch(`/api/orders/${o._id}`, { auth: true, method: "DELETE" }); toast.success("Order history deleted"); load(); }}
+                    className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                  ><Trash2 size={15} /></ConfirmButton>
+                </td>
               </tr>
             ))}</tbody>
           </table>

@@ -1,8 +1,9 @@
 "use client";
 import { use, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { ChevronLeft, Loader2 } from "lucide-react";
+import { ChevronLeft, Loader2, Trash2 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { ConfirmButton, OrderTimeline } from "@/components/Dashboard";
 import { Spinner, badgeCls, btnEmber } from "@/components/ui";
@@ -10,6 +11,7 @@ import { usd, fmtDateTime } from "@/lib/format";
 
 export default function AdminOrderDetail({ params }) {
   const { id } = use(params);
+  const router = useRouter();
   const [order, setOrder] = useState(null);
   const [busy, setBusy] = useState(false);
   async function load() { setOrder(await apiFetch(`/api/orders/${id}`, { auth: true }).catch((e) => { toast.error(e.message); return null; })); }
@@ -58,6 +60,15 @@ export default function AdminOrderDetail({ params }) {
             {order.paymentStatus === "paid" && (
               <ConfirmButton confirmText="Process a real Stripe refund for this payment? Records update only after Stripe confirms." onConfirm={refund} className="rounded-lg bg-ember text-white font-semibold px-4 py-2.5 text-sm hover:bg-ember-dark inline-flex items-center gap-2">{busy ? <Loader2 className="animate-spin" size={15} /> : null}Refund via Stripe</ConfirmButton>
             )}
+            <ConfirmButton
+              confirmText="Delete this order history permanently? Its payment and review records will also be removed."
+              onConfirm={async () => {
+                await apiFetch(`/api/orders/${order._id}`, { auth: true, method: "DELETE" });
+                toast.success("Order history deleted");
+                router.push("/dashboard/admin/orders");
+              }}
+              className="rounded-lg border border-red-200 text-red-700 font-semibold px-4 py-2.5 text-sm hover:bg-red-50 inline-flex items-center gap-2"
+            ><Trash2 size={15} /> Delete history</ConfirmButton>
           </div>
           <p className="text-xs text-charcoal/55 mt-3">Refunds hit the gateway first; order/payment records change only on confirmation. Unpaid orders can simply be cancelled.</p>
         </div>

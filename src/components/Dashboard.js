@@ -140,6 +140,8 @@ export function DashboardShell({ role, user, title, children }) {
   const pathname = usePathname();
   const [unread, setUnread] = useState(0);
   const [draftNotice, setDraftNotice] = useState({ pathname: "", message: "" });
+  const [logoutHeld, setLogoutHeld] = useState(false);
+  const logoutTimer = useRef(null);
   const contentRef = useRef(null);
   const restoringDraft = useRef(false);
   useEffect(() => { apiFetch("/api/notifications?limit=1", { auth: true }).then((d) => setUnread(d.unreadCount || 0)).catch(() => {}); }, [pathname]);
@@ -251,9 +253,22 @@ export function DashboardShell({ role, user, title, children }) {
     const matchesPath = pathname === item.href || pathname.startsWith(`${item.href}/`);
     return matchesPath && item.href.length > (current?.length || 0) ? item.href : current;
   }, null);
+  function startLogoutHold() {
+    setLogoutHeld(true);
+    logoutTimer.current = window.setTimeout(async () => {
+      setLogoutHeld(false);
+      await signOut();
+      toast.success("Logged out");
+    }, 900);
+  }
+  function cancelLogoutHold() {
+    window.clearTimeout(logoutTimer.current);
+    logoutTimer.current = null;
+    setLogoutHeld(false);
+  }
   return (
-    <div className="dashboard-shell max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 grid lg:grid-cols-[248px_minmax(0,1fr)] gap-6 items-start">
-      <aside className="no-print bg-[#102B32] text-sage rounded-2xl p-3 lg:p-4 lg:sticky lg:top-24 shadow-[0_18px_44px_-28px_rgba(16,43,50,.75)]">
+    <div className="bd-shell dashboard-shell max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 grid lg:grid-cols-[248px_minmax(0,1fr)] gap-6 items-start">
+      <aside className="no-print bd-panel-dark p-3 lg:p-4 lg:sticky lg:top-24">
         <div className="px-2 pt-1 pb-3 lg:pb-4 border-b border-white/10">
           <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#65D3C2]">{role} dashboard</p>
           <h2 className="font-display text-lg lg:text-xl text-white font-semibold mt-1 truncate">{title}</h2>
@@ -272,7 +287,15 @@ export function DashboardShell({ role, user, title, children }) {
         </nav>
         <div className="border-t border-white/15 mt-5 pt-4 space-y-1 hidden lg:block">
           <Link href="/" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-white/10 hover:text-white"><Home size={16} /> Back to site</Link>
-          <button onClick={async () => { await signOut(); toast.success("Logged out"); }} className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-200 hover:bg-white/10"><LogOut size={16} /> Logout</button>
+          <button
+            onPointerDown={startLogoutHold}
+            onPointerUp={cancelLogoutHold}
+            onPointerLeave={cancelLogoutHold}
+            onPointerCancel={cancelLogoutHold}
+            data-held={logoutHeld}
+            className="bd-hold flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-red-200 hover:bg-white/10"
+            aria-label="Hold to log out"
+          ><LogOut size={16} /> Hold to log out</button>
         </div>
       </aside>
       <section className="min-w-0" ref={contentRef}>
@@ -304,7 +327,7 @@ export function DashboardShell({ role, user, title, children }) {
 
 export function StatCard({ icon: Icon, label, value, sub }) {
   return (
-    <div className="bg-white border border-[#DFE7E2] rounded-2xl p-3 sm:p-5 card-shadow min-w-0">
+    <div className="bd-panel p-3 sm:p-5 min-w-0">
       <div className="flex items-start justify-between gap-3">
         <span className="inline-flex bg-[#E8F0ED] text-forest rounded-xl p-2 sm:p-2.5"><Icon size={19} /></span>
         <span className="h-2 w-2 mt-1 rounded-full bg-sea" aria-hidden="true" />
@@ -341,6 +364,23 @@ export function OrdersTable({ orders, mode = "buyer" }) {
 export function ConfirmButton({ children, confirmText, onConfirm, className }) {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [held, setHeld] = useState(false);
+  const holdTimer = useRef(null);
+  function startHold() {
+    setHeld(true);
+    holdTimer.current = window.setTimeout(async () => {
+      setHeld(false);
+      setBusy(true);
+      try { await onConfirm(); setShow(false); }
+      catch (e) { toast.error(e.message); }
+      finally { setBusy(false); }
+    }, 900);
+  }
+  function cancelHold() {
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = null;
+    setHeld(false);
+  }
   return (
     <>
       <button type="button" onClick={() => setShow(true)} className={className}>{children}</button>
@@ -351,7 +391,24 @@ export function ConfirmButton({ children, confirmText, onConfirm, className }) {
             <p className="text-sm text-charcoal/70 mt-2">{confirmText}</p>
             <div className="flex gap-3 mt-5 justify-end">
               <button onClick={() => setShow(false)} className="rounded-lg border border-sage-dark/40 font-semibold px-4 py-2 text-sm text-forest">Cancel</button>
-              <button disabled={busy} onClick={async () => { setBusy(true); try { await onConfirm(); setShow(false); } catch (e) { toast.error(e.message); } finally { setBusy(false); } }} className="rounded-lg bg-red-600 text-white font-semibold px-4 py-2 text-sm disabled:opacity-60">{busy ? "Working…" : "Yes, continue"}</button>
+              <button
+                disabled={busy}
+                onPointerDown={startHold}
+                onPointerUp={cancelHold}
+                onPointerLeave={cancelHold}
+                onPointerCancel={cancelHold}
+                onKeyDown={(event) => {
+                  if ((event.key === " " || event.key === "Enter") && !event.repeat) {
+                    event.preventDefault();
+                    startHold();
+                  }
+                }}
+                onKeyUp={(event) => {
+                  if (event.key === " " || event.key === "Enter") cancelHold();
+                }}
+                data-held={held}
+                className="bd-hold rounded-lg bg-red-600 text-white font-semibold px-4 py-2 text-sm disabled:opacity-60"
+              >{busy ? "Working…" : held ? "Keep holding…" : "Hold to continue"}</button>
             </div>
           </div>
         </div>

@@ -54,7 +54,13 @@ export default function AdminListings() {
                   {l.status !== "approved" && l.status !== "sold" && <button onClick={() => setStatus(l._id, "approved")} className="rounded-lg bg-forest text-white font-semibold px-2.5 py-1.5 text-xs">Approve</button>}
                   {l.status !== "rejected" && l.status !== "sold" && <button onClick={() => setStatus(l._id, "rejected")} className="rounded-lg bg-red-50 border border-red-200 text-red-700 font-semibold px-2.5 py-1.5 text-xs">Reject</button>}
                   <button onClick={() => toggleFeature(l)} className={`rounded-lg border font-semibold px-2.5 py-1.5 text-xs inline-flex items-center gap-1 ${l.isFeatured ? "bg-ember text-white border-ember" : "border-sage hover:border-forest text-forest"}`}><Star size={12} fill={l.isFeatured ? "currentColor" : "none"} />{l.isFeatured ? "Unfeature" : "Feature"}</button>
-                  <ConfirmButton confirmText="Remove this listing permanently? Historical orders are kept." onConfirm={() => remove(l._id)} className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"><Trash2 size={14} /></ConfirmButton>
+                  <ConfirmButton
+                    confirmText={l.status === "sold"
+                      ? "Remove this sold listing record? Its order, payment, and review history will remain, but the listing details will no longer appear in that history."
+                      : "Remove this listing permanently? Historical orders are kept."}
+                    onConfirm={() => remove(l._id)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                  ><Trash2 size={14} /> Delete</ConfirmButton>
                 </span></td>
               </tr>
             ))}</tbody>

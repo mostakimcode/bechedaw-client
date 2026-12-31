@@ -25,7 +25,7 @@ export default function ListingCard({ listing, wishlist = [], refreshWishlist })
   }
 
   return (
-    <Link href={`/listings/${listing._id}`} className="group bg-white rounded-2xl border border-[#DFE7E2] overflow-hidden card-shadow transition-transform duration-200 hover:-translate-y-1 flex flex-col h-full">
+    <Link href={`/listings/${listing._id}`} className="group bd-panel overflow-hidden transition-transform duration-200 hover:-translate-y-1 flex flex-col h-full">
       <div className="relative aspect-[4/3] overflow-hidden bg-sage/50 shrink-0">
         {img ? <img src={img} alt={listing.title} width="640" height="480" className="h-full w-full object-cover group-hover:scale-[1.035] transition-transform duration-300" loading="lazy" />
           : <div className="h-full w-full flex items-center justify-center text-sage-dark font-display">No photo</div>}

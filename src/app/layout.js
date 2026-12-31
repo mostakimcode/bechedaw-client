@@ -1,4 +1,5 @@
 import { Fraunces, Public_Sans } from "next/font/google";
+import Script from "next/script";
 import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -16,7 +17,16 @@ export const viewport = { themeColor: "#123B37" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-type="product" data-scroll-behavior="smooth" className={`${fraunces.variable} ${publicSans.variable}`}>
+    <html lang="en" data-type="product" data-scroll-behavior="smooth" suppressHydrationWarning className={`${fraunces.variable} ${publicSans.variable}`}>
+      <head>
+        <Script
+          id="bechedaw-theme"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("bechedaw-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>

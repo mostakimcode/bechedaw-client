@@ -2,7 +2,14 @@
 import { Loader2, PackageSearch } from "lucide-react";
 
 export function Spinner({ label = "Loading…" }) {
-  return <div className="flex items-center justify-center gap-3 py-16 text-sage-dark"><Loader2 className="animate-spin" size={22} /><span className="font-medium">{label}</span></div>;
+  return (
+    <div className="rounded-2xl border border-sage bg-white p-5 card-shadow" role="status" aria-live="polite" aria-busy="true">
+      <div className="flex items-center gap-3 mb-5 text-sage-dark"><Loader2 className="animate-spin" size={18} /><span className="text-sm font-semibold">{label}</span></div>
+      <div className="grid sm:grid-cols-3 gap-3">
+        {Array.from({ length: 3 }).map((_, i) => <div key={i} className="skeleton h-24 rounded-xl" />)}
+      </div>
+    </div>
+  );
 }
 export function ListingCardSkeleton() {
   return (
@@ -36,9 +43,9 @@ export function PageHeader({ eyebrow, title, subtitle }) {
 }
 export const inputCls = "w-full rounded-lg border border-[#C9D8D3] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-sea focus:ring-4 focus:ring-sea/10 transition";
 export const labelCls = "block text-sm font-semibold text-forest mb-1.5";
-export const btnPrimary = "inline-flex items-center justify-center gap-2 rounded-lg bg-forest text-white font-semibold px-5 py-2.5 text-sm hover:bg-forest-deep transition disabled:opacity-60 disabled:cursor-not-allowed";
-export const btnEmber = "inline-flex items-center justify-center gap-2 rounded-lg bg-ember text-white font-semibold px-5 py-2.5 text-sm hover:bg-ember-dark transition disabled:opacity-60 disabled:cursor-not-allowed";
-export const btnGhost = "inline-flex items-center justify-center gap-2 rounded-lg border border-sage-dark/40 bg-white font-semibold px-5 py-2.5 text-sm text-forest hover:border-forest transition disabled:opacity-60";
+export const btnPrimary = "bd-progress-button inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-forest text-white font-semibold px-5 py-2.5 text-sm shadow-[0_10px_24px_-16px_rgba(16,43,50,.8)] hover:-translate-y-0.5 hover:bg-forest-deep active:translate-y-0 transition disabled:opacity-60 disabled:cursor-not-allowed";
+export const btnEmber = "bd-progress-button inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ember text-[#172A2A] font-semibold px-5 py-2.5 text-sm shadow-[0_10px_24px_-16px_rgba(230,166,93,.8)] hover:-translate-y-0.5 hover:bg-ember-dark active:translate-y-0 transition disabled:opacity-60 disabled:cursor-not-allowed";
+export const btnGhost = "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#C9D8D3] bg-white font-semibold px-5 py-2.5 text-sm text-forest hover:-translate-y-0.5 hover:border-forest hover:shadow-sm active:translate-y-0 transition disabled:opacity-60";
 export const badgeCls = (s) => {
   const m = {
     approved: "bg-sage text-forest", pending: "bg-amber-100 text-amber-800", rejected: "bg-red-100 text-red-700",

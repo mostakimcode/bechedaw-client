@@ -8,14 +8,14 @@ import { Spinner } from "@/components/ui";
 import { usd } from "@/lib/format";
 
 function ChartCard({ title, children, empty }) {
-  return <div className="bg-white border border-sage rounded-2xl p-5"><h2 className="font-display text-lg font-semibold text-forest mb-4">{title}</h2>{empty ? <p className="text-sm text-charcoal/60 py-12 text-center">Not enough data yet — trends appear as the marketplace grows.</p> : children}</div>;
+  return <div className="bg-white border border-sage rounded-2xl p-5 card-shadow"><h2 className="font-display text-lg font-semibold text-forest mb-4">{title}</h2>{empty ? <p className="text-sm text-charcoal/60 py-12 text-center">Not enough data yet — trends appear as the marketplace grows.</p> : children}</div>;
 }
 
 export default function AdminOverview() {
   const [stats, setStats] = useState(null);
   useEffect(() => { apiFetch("/api/analytics/admin", { auth: true }).then(setStats).catch(() => setStats(false)); }, []);
-  if (!stats) return <Spinner label="Loading admin analytics…" />;
-  if (!stats) return <p className="bg-red-50 border border-red-200 rounded-xl p-5 text-red-700 text-sm">Could not load analytics.</p>;
+  if (stats === null) return <Spinner label="Loading admin analytics…" />;
+  if (stats === false) return <p className="bg-red-50 border border-red-200 rounded-xl p-5 text-red-700 text-sm">Could not load analytics.</p>;
   const rev = stats.monthlyRevenue.map((m) => ({ month: m.month, revenue: m.total || 0 }));
   const orders = stats.monthlyOrders.map((m) => ({ month: m.month, orders: m.count }));
   const listings = stats.monthlyListings.map((m) => ({ month: m.month, listings: m.count }));
