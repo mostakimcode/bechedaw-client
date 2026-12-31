@@ -113,8 +113,8 @@ export default function Navbar() {
           </nav>
           <div className="flex items-center gap-1 sm:gap-2 shrink-0 ml-auto">
             {showAuthLinks && <>
-              <Link href="/login" className="hidden sm:inline-flex rounded-lg px-2 sm:px-3 py-2 text-sm font-semibold text-forest hover:bg-sage">Login</Link>
-              <Link href="/register" className="rounded-lg bg-forest text-white px-3 sm:px-4 py-2 text-sm font-semibold hover:bg-forest-deep">Register</Link>
+              <Link href="/login" className="inline-flex rounded-lg px-2 sm:px-3 py-2 text-sm font-semibold text-forest hover:bg-sage">Login</Link>
+              <Link href="/register" className="hidden min-[641px]:inline-flex rounded-lg bg-forest text-white px-3 sm:px-4 py-2 text-sm font-semibold hover:bg-forest-deep">Register</Link>
             </>}
             {session && user && (
               <>

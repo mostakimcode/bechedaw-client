@@ -50,6 +50,7 @@ export default function AdminUsers() {
                     {u.isBanned ? <button onClick={() => act(u._id, "unban", "User unbanned")} className="rounded-lg bg-sage text-forest font-semibold px-3 py-1.5 text-xs">Unban</button>
                       : <ConfirmButton confirmText={`Ban ${u.email}? They will lose access to marketplace operations.`} onConfirm={() => act(u._id, "ban", "User banned")} className="rounded-lg bg-red-50 border border-red-200 text-red-700 font-semibold px-3 py-1.5 text-xs">Ban</ConfirmButton>}
                     {u.role === "user" && <button onClick={() => act(u._id, "promote-seller", "Promoted to approved seller")} className="rounded-lg bg-forest text-white font-semibold px-3 py-1.5 text-xs">Promote to seller</button>}
+                    {u.role === "seller" && <ConfirmButton confirmText={`Demote ${u.email} to a user? Seller access will be removed and their listings hidden from buyers; listing and order records will be kept.`} onConfirm={() => act(u._id, "demote-seller", "Seller demoted to user")} className="rounded-lg bg-sage text-forest font-semibold px-3 py-1.5 text-xs">Demote to user</ConfirmButton>}
                   </>}
                 </span></td>
               </tr>
