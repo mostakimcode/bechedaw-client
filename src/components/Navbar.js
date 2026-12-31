@@ -118,10 +118,12 @@ export default function Navbar() {
             </>}
             {session && user && (
               <>
-                <Link href={notificationsHref} className="relative hidden sm:inline-flex rounded-full p-2 hover:bg-sage text-forest" aria-label="Notifications">
-                  <Bell size={19} />
-                  {unread > 0 && <span className="absolute -top-0.5 -right-0.5 bg-ember text-white text-[10px] font-bold rounded-full min-w-5 h-5 flex items-center justify-center px-1">{unread}</span>}
-                </Link>
+                {user.role !== "admin" && (
+                  <Link href={notificationsHref} className="relative hidden sm:inline-flex rounded-full p-2 hover:bg-sage text-forest" aria-label="Notifications">
+                    <Bell size={19} />
+                    {unread > 0 && <span className="absolute -top-0.5 -right-0.5 bg-ember text-white text-[10px] font-bold rounded-full min-w-5 h-5 flex items-center justify-center px-1">{unread}</span>}
+                  </Link>
+                )}
                 <div className="relative" ref={menuRef}>
                   <button onClick={() => setMenu(!menu)} aria-expanded={menu} aria-haspopup="menu" className="flex items-center gap-2 rounded-full hover:bg-sage p-1 pr-2">
                     {profileImage && failedAvatar !== profileImage ? <img src={profileImage} alt="" onError={() => setFailedAvatar(profileImage)} className="w-9 h-9 rounded-full object-cover border border-sage" /> : <span className="w-9 h-9 rounded-full bg-forest text-white flex items-center justify-center text-sm font-bold">{initials(user.name)}</span>}
@@ -178,7 +180,7 @@ export default function Navbar() {
             </div>
           )}
           {session && user && <>
-            <Link onClick={() => setOpen(false)} href={notificationsHref} className="block font-semibold text-forest py-1">Notifications{unread > 0 ? ` (${unread})` : ""}</Link>
+            {user.role !== "admin" && <Link onClick={() => setOpen(false)} href={notificationsHref} className="block font-semibold text-forest py-1">Notifications{unread > 0 ? ` (${unread})` : ""}</Link>}
             <Link onClick={() => setOpen(false)} href={dashHref} className="block font-semibold text-ember py-1">My Dashboard</Link>
           </>}
         </div>
